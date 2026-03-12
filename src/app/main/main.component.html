@@ -1,0 +1,22 @@
+<p>main works!</p>
+<div class="container">
+    <Label> Select Flight Type </Label>
+    <select [(ngModel)]="flightSelect">
+        <option value="oneWayFlight" >One-way flight</option>
+        <option value="returnFlight">Return flight</option>
+    </select>
+
+    <div *ngIf="flightSelect.length>0" class="dateSelector">
+        <div>
+            <label> Departure Date: </label>
+            <input [(ngModel)]="departureFlight" type="Date"/>
+        </div>
+        <div *ngIf="flightSelect==='returnFlight'">
+            <label> Return Date: </label>
+            <input [(ngModel)]="returnFlight" type="Date"/>
+        </div>
+
+
+        <button (click)="onSubmit()">Book Flight</button>
+    </div>
+</div>
